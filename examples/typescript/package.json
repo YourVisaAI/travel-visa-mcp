@@ -1,0 +1,14 @@
+{
+  "name": "yourvisa-mcp-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx check-route.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "^2.4.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15"
+  }
+}
