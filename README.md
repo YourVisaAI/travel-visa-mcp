@@ -26,13 +26,14 @@ This repository is the developer guide for the hosted server. It holds documenta
 1. Your assistant connects with your agency's key.
 2. For a trip, it calls `check_route` with the traveler's passport and destination. It gets back every visa or entry document YourVisa offers for that trip, with your agency's price, the processing time, the allowed stay, the documents needed and an application link.
 3. The traveler applies through that link on YourVisa.ai, and the application is credited to your agency.
+4. Or your assistant fills in the application in the chat with `apply_for_visa`. The traveler then gets a link to upload documents, review and pay.
 
 There are two ways to use it:
 
 | URL | Tools | Who writes the answer |
 |---|---|---|
-| `https://mcp.yourvisa.ai/mcp` | `check_route`, `get_application_requirements`, `get_country_info` | Your assistant, from the tool results |
-| `https://mcp.yourvisa.ai/mcp?mode=agent` | `ask_visa_assistant` | The YourVisa visa assistant, which runs the same tools on the server; your assistant relays its answer |
+| `https://mcp.yourvisa.ai/mcp` | `check_route`, `get_application_requirements`, `get_country_info`, `apply_for_visa` | Your assistant, from the tool results |
+| `https://mcp.yourvisa.ai/mcp?mode=agent` | `ask_visa_assistant`, `apply_for_visa` | The YourVisa visa assistant, which runs the catalogue tools on the server; your assistant relays its answer |
 
 ## Get a key
 
@@ -82,8 +83,9 @@ A client that only starts local (stdio) servers can reach the server through a b
 | `get_application_requirements` | What the application for one option asks for: documents, eligibility and form questions |
 | `get_country_info` | Entry notes for a destination |
 | `ask_visa_assistant` | One traveler question in, one complete answer out (only with `?mode=agent`) |
+| `apply_for_visa` | Fills in an application in the chat and returns a link where the traveler uploads documents, reviews and pays |
 
-Every tool is read-only and has an output schema. Results come as `structuredContent`, with the same JSON as text. Parameters, response fields, limits and errors are in the [developer guide](GUIDE.md).
+Every tool has an output schema, and all but `apply_for_visa` are read-only. Results come as `structuredContent`, with the same JSON as text. Parameters, response fields, limits and errors are in the [developer guide](GUIDE.md).
 
 ## Where next
 
@@ -92,3 +94,7 @@ Every tool is read-only and has an output schema. Results come as `structuredCon
 - [FAQ](FAQ.md): common questions about coverage, document types and accounts.
 
 Questions, or a visa fact that looks wrong? [Contact us](https://www.yourvisa.ai/company/contacts).
+
+## License
+
+MIT, see [LICENSE](LICENSE). The license covers this guide and its examples, not the visa data, which stays behind the YourVisa API.

@@ -27,8 +27,11 @@ It says that no visa is needed, then names the arrival card with its price and a
 **Which passport code do I send for a traveler who lives abroad?**
 The passport they travel on, not where they live. An Israeli citizen living in London sends `IL`. Codes are ISO 3166-1 alpha-2, and the United Kingdom is `GB`.
 
+**Can the assistant fill in the application for the traveler?**
+Yes, with `apply_for_visa`. It returns the questions the application asks, saves the traveler's answers, and ends with a link where the traveler uploads their passport scan and photo, reviews and pays. See the [developer guide](GUIDE.md#tools).
+
 **Do I need to send travelers' personal details?**
-No. The tools need only the passport country, the destination and, for requirements, a product id. Every call is recorded, including the questions sent to the hosted assistant, so don't send names or passport numbers. The traveler enters their details on YourVisa.ai when they apply. See [Privacy](GUIDE.md#privacy).
+Not to check a trip. `check_route`, `get_application_requirements` and `get_country_info` need only the passport country, the destination and, for requirements, a product id. Every call is recorded, including the questions sent to the hosted assistant, so don't send names or passport numbers there. Only `apply_for_visa` takes the traveler's details, when they want you to fill in the application. Its record keeps only the question names and the traveler's email; the answers are saved in the application on YourVisa.ai. See [Privacy](GUIDE.md#privacy).
 
 **A price, a document or a route looks wrong. Where do I report it?**
 [Contact us](https://www.yourvisa.ai/company/contacts). The data comes from the YourVisa.ai catalogue, and we fix it there.
